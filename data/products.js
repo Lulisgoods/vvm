@@ -1,12 +1,12 @@
 /* ==========================================================================
    商品数据文件（中英双语）—— 由「商品管理工具 admin.html / 采集工具」自动生成
-   生成时间：2026/11/19 19:32:15
+   生成时间：2026/11/27 19:17:05
    修改商品请打开 admin.html，不要手改这个文件。
    带 En 后缀的是英文字段，留空时英文界面自动回退显示中文。
    ========================================================================== */
 window.SHOP_DATA = {
   "version": 3,
-  "updatedAt": "2026-11-19T19:32:13",
+  "updatedAt": "2026-11-27T19:17:02",
   "shop": {
     "name": "Lulis",
     "nameEn": "Atelier Lumière",
@@ -176,7 +176,7 @@ window.SHOP_DATA = {
   "products": [],
   "chunked": true,
   "chunkSize": 500,
-  "total": 61011,
+  "total": 73124,
   "chunks": [
     "p/000.js",
     "p/001.js",
@@ -300,24 +300,48 @@ window.SHOP_DATA = {
     "p/119.js",
     "p/120.js",
     "p/121.js",
-    "p/122.js"
+    "p/122.js",
+    "p/123.js",
+    "p/124.js",
+    "p/125.js",
+    "p/126.js",
+    "p/127.js",
+    "p/128.js",
+    "p/129.js",
+    "p/130.js",
+    "p/131.js",
+    "p/132.js",
+    "p/133.js",
+    "p/134.js",
+    "p/135.js",
+    "p/136.js",
+    "p/137.js",
+    "p/138.js",
+    "p/139.js",
+    "p/140.js",
+    "p/141.js",
+    "p/142.js",
+    "p/143.js",
+    "p/144.js",
+    "p/145.js",
+    "p/146.js"
   ],
   "catCounts": {
-    "Kidsitems": 977,
-    "Lululemon": 2949,
-    "Womensclothing": 2874,
+    "Kidsitems": 1934,
+    "Lululemon": 3946,
+    "Womensclothing": 3874,
+    "Accessories": 6061,
+    "Scarf": 1511,
+    "Womenshoes": 4952,
+    "Jewelry": 4963,
+    "Watches": 10017,
+    "Mensclothes": 4960,
+    "Belts": 4966,
+    "Sneakers": 4956,
+    "Luggage": 2687,
+    "Topqualitybags": 7752,
+    "Highqualitybags": 4862,
     "Wallets": 2789,
-    "Accessories": 5112,
-    "Womenshoes": 3953,
-    "Jewelry": 3963,
-    "Watches": 9017,
-    "Mensclothes": 3963,
-    "Belts": 3966,
-    "Sneakers": 3956,
-    "Luggage": 2535,
-    "Topqualitybags": 6752,
-    "Highqualitybags": 4030,
-    "Scarf": 1281,
     "Eyewear": 2894
   }
 };
