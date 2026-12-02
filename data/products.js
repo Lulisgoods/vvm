@@ -1,12 +1,12 @@
 /* ==========================================================================
    商品数据文件（中英双语）—— 由「商品管理工具 admin.html / 采集工具」自动生成
-   生成时间：2026/11/27 19:17:05
+   生成时间：2026/12/02 22:17:04
    修改商品请打开 admin.html，不要手改这个文件。
    带 En 后缀的是英文字段，留空时英文界面自动回退显示中文。
    ========================================================================== */
 window.SHOP_DATA = {
   "version": 3,
-  "updatedAt": "2026-11-27T19:17:02",
+  "updatedAt": "2026-12-02T22:17:01",
   "shop": {
     "name": "Lulis",
     "nameEn": "Atelier Lumière",
@@ -137,22 +137,10 @@ window.SHOP_DATA = {
       "order": 11
     },
     {
-      "id": "Perfume",
-      "name": "香水",
-      "nameEn": "Perfume",
-      "order": 13
-    },
-    {
       "id": "Kidsitems",
       "name": "童装",
-      "nameEn": "Kidsitems",
-      "order": 14
-    },
-    {
-      "id": "Wallets",
-      "name": "钱包",
-      "nameEn": "Wallets",
-      "order": 15
+      "order": 15,
+      "nameEn": "Kidsitems"
     },
     {
       "id": "Watches",
@@ -167,16 +155,34 @@ window.SHOP_DATA = {
       "order": 17
     },
     {
-      "id": "Scarf",
+      "id": "Scarves",
       "name": "围巾",
-      "nameEn": "Scarf",
+      "nameEn": "Scarves",
       "order": 17
     }
   ],
   "products": [],
+  "total": 86728,
+  "catCounts": {
+    "Kidsitems": 994,
+    "Womensclothing": 4874,
+    "Lululemon": 4946,
+    "Topqualitybags": 12332,
+    "Accessories": 7041,
+    "Scarf": 996,
+    "Eyewear": 3894,
+    "Womenshoes": 5952,
+    "Jewelry": 5961,
+    "Watches": 11017,
+    "Mensclothes": 5957,
+    "Belts": 5966,
+    "Sneakers": 5956,
+    "Luggage": 3687,
+    "Highqualitybags": 5644,
+    "Scarves": 1511
+  },
   "chunked": true,
   "chunkSize": 500,
-  "total": 73124,
   "chunks": [
     "p/000.js",
     "p/001.js",
@@ -324,24 +330,33 @@ window.SHOP_DATA = {
     "p/143.js",
     "p/144.js",
     "p/145.js",
-    "p/146.js"
-  ],
-  "catCounts": {
-    "Kidsitems": 1934,
-    "Lululemon": 3946,
-    "Womensclothing": 3874,
-    "Accessories": 6061,
-    "Scarf": 1511,
-    "Womenshoes": 4952,
-    "Jewelry": 4963,
-    "Watches": 10017,
-    "Mensclothes": 4960,
-    "Belts": 4966,
-    "Sneakers": 4956,
-    "Luggage": 2687,
-    "Topqualitybags": 7752,
-    "Highqualitybags": 4862,
-    "Wallets": 2789,
-    "Eyewear": 2894
-  }
+    "p/146.js",
+    "p/147.js",
+    "p/148.js",
+    "p/149.js",
+    "p/150.js",
+    "p/151.js",
+    "p/152.js",
+    "p/153.js",
+    "p/154.js",
+    "p/155.js",
+    "p/156.js",
+    "p/157.js",
+    "p/158.js",
+    "p/159.js",
+    "p/160.js",
+    "p/161.js",
+    "p/162.js",
+    "p/163.js",
+    "p/164.js",
+    "p/165.js",
+    "p/166.js",
+    "p/167.js",
+    "p/168.js",
+    "p/169.js",
+    "p/170.js",
+    "p/171.js",
+    "p/172.js",
+    "p/173.js"
+  ]
 };
