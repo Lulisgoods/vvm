@@ -1,12 +1,12 @@
 /* ==========================================================================
    商品数据文件（中英双语）—— 由「商品管理工具 admin.html / 采集工具」自动生成
-   生成时间：2026/12/02 22:17:04
+   生成时间：2026/12/07 21:24:03
    修改商品请打开 admin.html，不要手改这个文件。
    带 En 后缀的是英文字段，留空时英文界面自动回退显示中文。
    ========================================================================== */
 window.SHOP_DATA = {
   "version": 3,
-  "updatedAt": "2026-12-02T22:17:01",
+  "updatedAt": "2026-12-07T21:23:59",
   "shop": {
     "name": "Lulis",
     "nameEn": "Atelier Lumière",
@@ -139,14 +139,20 @@ window.SHOP_DATA = {
     {
       "id": "Kidsitems",
       "name": "童装",
-      "order": 15,
-      "nameEn": "Kidsitems"
+      "nameEn": "Kidsitems",
+      "order": 15
     },
     {
       "id": "Watches",
       "name": "手表",
       "nameEn": "Watches",
       "order": 16
+    },
+    {
+      "id": "Perfumesandmakeup",
+      "name": "香水化妆品",
+      "order": 16,
+      "nameEn": "Perfumesandmakeup"
     },
     {
       "id": "Lululemon",
@@ -159,6 +165,12 @@ window.SHOP_DATA = {
       "name": "围巾",
       "nameEn": "Scarves",
       "order": 17
+    },
+    {
+      "id": "Gifts",
+      "name": "礼品",
+      "order": 17,
+      "nameEn": "Gifts"
     }
   ],
   "products": [],
@@ -169,7 +181,7 @@ window.SHOP_DATA = {
     "Lululemon": 4946,
     "Topqualitybags": 12332,
     "Accessories": 7041,
-    "Scarf": 996,
+    "": 996,
     "Eyewear": 3894,
     "Womenshoes": 5952,
     "Jewelry": 5961,
