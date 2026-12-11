@@ -1,12 +1,12 @@
 /* ==========================================================================
    商品数据文件（中英双语）—— 由「商品管理工具 admin.html / 采集工具」自动生成
-   生成时间：2026/12/11 22:55:31
+   生成时间：2026/12/11 23:59:37
    修改商品请打开 admin.html，不要手改这个文件。
    带 En 后缀的是英文字段，留空时英文界面自动回退显示中文。
    ========================================================================== */
 window.SHOP_DATA = {
   "version": 3,
-  "updatedAt": "2026-12-11T22:55:28",
+  "updatedAt": "2026-12-11T23:59:32",
   "shop": {
     "name": "Lulis",
     "nameEn": "Atelier Lumière",
@@ -174,27 +174,25 @@ window.SHOP_DATA = {
     }
   ],
   "products": [],
-  "total": 104237,
+  "total": 88173,
   "catCounts": {
-    "Accessories": 9002,
-    "Brandshoes": 6952,
-    "Gifts": 1855,
-    "Kidsitems": 1988,
-    "Womensclothing": 5874,
-    "Lululemon": 1000,
-    "Topqualitybags": 14305,
-    "Scarf": 633,
-    "Eyewear": 4894,
-    "Jewelry": 6960,
-    "Watches": 12017,
-    "Mensclothes": 6943,
-    "Belts": 6966,
-    "Sneakers": 6956,
-    "Highqualitybags": 6468,
+    "Accessories": 7348,
+    "Gifts": 928,
     "Perfumesandmakeup": 284,
+    "Kidsitems": 994,
+    "Womensclothing": 4800,
     "Yogasuits": 4946,
+    "Topqualitybags": 12332,
     "": 996,
+    "Eyewear": 3894,
+    "Brandshoes": 5952,
+    "Jewelry": 5961,
+    "Watches": 11017,
+    "Mensclothes": 5957,
+    "Belts": 5966,
+    "Sneakers": 5956,
     "Luggage": 3687,
+    "Highqualitybags": 5644,
     "Scarves": 1511
   },
   "chunked": true,
@@ -376,38 +374,6 @@ window.SHOP_DATA = {
     "p/173.js",
     "p/174.js",
     "p/175.js",
-    "p/176.js",
-    "p/177.js",
-    "p/178.js",
-    "p/179.js",
-    "p/180.js",
-    "p/181.js",
-    "p/182.js",
-    "p/183.js",
-    "p/184.js",
-    "p/185.js",
-    "p/186.js",
-    "p/187.js",
-    "p/188.js",
-    "p/189.js",
-    "p/190.js",
-    "p/191.js",
-    "p/192.js",
-    "p/193.js",
-    "p/194.js",
-    "p/195.js",
-    "p/196.js",
-    "p/197.js",
-    "p/198.js",
-    "p/199.js",
-    "p/200.js",
-    "p/201.js",
-    "p/202.js",
-    "p/203.js",
-    "p/204.js",
-    "p/205.js",
-    "p/206.js",
-    "p/207.js",
-    "p/208.js"
+    "p/176.js"
   ]
 };
