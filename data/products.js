@@ -1,12 +1,12 @@
 /* ==========================================================================
    商品数据文件（中英双语）—— 由「商品管理工具 admin.html / 采集工具」自动生成
-   生成时间：2026/12/11 10:54:18
+   生成时间：2026/12/11 20:02:27
    修改商品请打开 admin.html，不要手改这个文件。
    带 En 后缀的是英文字段，留空时英文界面自动回退显示中文。
    ========================================================================== */
 window.SHOP_DATA = {
   "version": 3,
-  "updatedAt": "2026-12-11T10:54:15",
+  "updatedAt": "2026-12-11T20:02:24",
   "shop": {
     "name": "Lulis",
     "nameEn": "Atelier Lumière",
@@ -77,8 +77,8 @@ window.SHOP_DATA = {
       "order": 1
     },
     {
-      "id": "Womenshoes",
-      "name": "女鞋",
+      "id": "Brandshoes",
+      "name": "鞋靴",
       "nameEn": "Womenshoes",
       "order": 2
     },
@@ -151,13 +151,13 @@ window.SHOP_DATA = {
     {
       "id": "Perfumesandmakeup",
       "name": "香水化妆品",
-      "order": 16,
-      "nameEn": "Perfumesandmakeup"
+      "nameEn": "Perfumesandmakeup",
+      "order": 16
     },
     {
-      "id": "Lululemon",
+      "id": "Yogasuits",
       "name": "瑜伽服",
-      "nameEn": "Lululemon",
+      "nameEn": "Yogasuits",
       "order": 17
     },
     {
@@ -169,8 +169,8 @@ window.SHOP_DATA = {
     {
       "id": "Gifts",
       "name": "礼品",
-      "order": 17,
-      "nameEn": "Gifts"
+      "nameEn": "Gifts",
+      "order": 17
     }
   ],
   "products": [],
@@ -181,11 +181,11 @@ window.SHOP_DATA = {
     "Perfumesandmakeup": 284,
     "Kidsitems": 994,
     "Womensclothing": 4874,
-    "Lululemon": 4946,
+    "Yogasuits": 4946,
     "Topqualitybags": 12332,
     "": 996,
     "Eyewear": 3894,
-    "Womenshoes": 5952,
+    "Brandshoes": 5952,
     "Jewelry": 5961,
     "Watches": 11017,
     "Mensclothes": 5957,
