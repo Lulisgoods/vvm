@@ -1,12 +1,12 @@
 /* ==========================================================================
    商品数据文件（中英双语）—— 由「商品管理工具 admin.html / 采集工具」自动生成
-   生成时间：2026/12/15 09:43:44
+   生成时间：2026/12/15 09:54:36
    修改商品请打开 admin.html，不要手改这个文件。
    带 En 后缀的是英文字段，留空时英文界面自动回退显示中文。
    ========================================================================== */
 window.SHOP_DATA = {
   "version": 3,
-  "updatedAt": "2026-12-15T09:43:40",
+  "updatedAt": "2026-12-15T09:54:33",
   "shop": {
     "name": "Lulis",
     "nameEn": "Atelier Lumière",
@@ -173,14 +173,15 @@ window.SHOP_DATA = {
       "order": 17
     },
     {
-      "id": "cmxo1eqe3",
-      "name": "cmxo1eqe3",
+      "id": "Underwear",
+      "name": "内衣内裤",
       "order": 18
     }
   ],
   "products": [],
-  "total": 88173,
+  "total": 89152,
   "catCounts": {
+    "Underwear": 979,
     "Accessories": 7348,
     "Gifts": 928,
     "Perfumesandmakeup": 284,
@@ -379,6 +380,8 @@ window.SHOP_DATA = {
     "p/173.js",
     "p/174.js",
     "p/175.js",
-    "p/176.js"
+    "p/176.js",
+    "p/177.js",
+    "p/178.js"
   ]
 };
