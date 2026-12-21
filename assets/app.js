@@ -320,6 +320,7 @@
     if (shop.i18n.default !== 'en') shop.i18n.default = 'zh';
     shop.i18n.currency = Object.assign({ zh: '¥', en: '¥' }, shop.i18n.currency || {});
     shop.i18n.rate = Number(shop.i18n.rate) > 0 ? Number(shop.i18n.rate) : 1;
+    shop.i18n.priceLimit = Number(shop.i18n.priceLimit) > 0 ? Number(shop.i18n.priceLimit) : 100;
 
     var cats = (Array.isArray(d.categories) ? d.categories : [])
       .filter(function (c) { return c && c.id; })
@@ -423,6 +424,17 @@
     return money(n);
   }
   function fmtMoney(v) { return esc(curSym()) + fmtNum(v); }
+  /* 换算成美元后超过设定金额，中英文界面都不展示具体价格 */
+  function priceHidden(p) {
+    if (!p || p.price == null || p.price === '') return false;
+    var v = Number(p.price);
+    if (!isFinite(v)) return false;
+    var r = Number(STATE.data && STATE.data.shop.i18n.rate);
+    if (!isFinite(r) || r <= 0) r = 1;
+    var lim = Number(STATE.data && STATE.data.shop.i18n.priceLimit);
+    if (!isFinite(lim) || lim <= 0) lim = 100;
+    return v * r > lim;
+  }
 
   /* ============================== 静态文案填充 ========================== */
   function applyStaticI18n() {
@@ -653,8 +665,9 @@
       badges.push('<span class="badge">' + t('badge.last', { n: p.stock }) + '</span>');
     }
 
+    var hidePrice = p.price == null || priceHidden(p);
     var off = '';
-    if (p.originalPrice && p.price != null && p.originalPrice > p.price) {
+    if (!hidePrice && p.originalPrice && p.price != null && p.originalPrice > p.price) {
       off = '<span class="save">' + t('save.off', { amount: curSym() + fmtNum(p.originalPrice - p.price) }) + '</span>';
     }
 
@@ -676,11 +689,11 @@
       '<div class="card-body">' +
         '<h3 class="card-title">' + esc(nm) + '</h3>' +
         '<div class="card-meta">' +
-          (p.price == null
+          (hidePrice
             ? '<span class="price" style="font-size:15px">' + t('price.inquire') + '</span>'
             : '<span class="price"><span class="cur">' + esc(curSym()) + '</span>' + fmtNum(p.price) +
               (unit ? '<span style="font-size:12px;font-weight:500;color:var(--ink-3)">' + t('price.per', { u: esc(unit) }) + '</span>' : '') + '</span>') +
-          (p.originalPrice ? '<span class="price-old">' + fmtMoney(p.originalPrice) + '</span>' : '') +
+          (!hidePrice && p.originalPrice ? '<span class="price-old">' + fmtMoney(p.originalPrice) + '</span>' : '') +
           off +
         '</div>' +
         '<div class="card-sub">' +
@@ -914,7 +927,8 @@
       return '<span class="badge ' + badgeCls(tg) + '">' + esc(tg) + '</span>';
     }).join('');
 
-    var priceHTML = p.price == null
+    var hidePrice = p.price == null || priceHidden(p);
+    var priceHTML = hidePrice
       ? '<span class="price" style="font-size:22px">' + t('price.inquire') + '</span>'
       : '<span class="price"><span class="cur">' + esc(curSym()) + '</span>' + fmtNum(p.price) + '</span>' +
         (p.originalPrice ? '<span class="price-old" style="font-size:16px">' + fmtMoney(p.originalPrice) + '</span>' : '');
@@ -951,7 +965,7 @@
     var desc = pair(p.description, p.descriptionEn);
     var catName = p.categoryObj ? pick(p.categoryObj, 'name') : '';
     var pd = prodDate(p);
-    var shownPrice = p.price == null ? t('price.inquire') : curSym() + fmtNum(p.price);
+    var shownPrice = hidePrice ? t('price.inquire') : curSym() + fmtNum(p.price);
     var askText = t('ask.tpl', {
       name: nm,
       opt: (MODAL.size ? t('opt.size', { v: MODAL.size }) : '') + (MODAL.color ? t('opt.color', { v: MODAL.color }) : ''),
