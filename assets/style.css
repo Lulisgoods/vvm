@@ -277,6 +277,9 @@ input, select, textarea { font: inherit; color: inherit; }
   transition: transform .7s var(--ease), opacity .4s var(--ease);
 }
 .card-media img.alt { position: absolute; inset: 0; opacity: 0; }
+/* 未加载（还没赋 src）时保持透明，只显示浅色占位，不露出 alt 文字 */
+.card-media img.lazy-img:not([src]),
+.gallery-track img.g-img:not([src]) { opacity: 0; }
 .card:hover .card-media img { transform: scale(1.045); }
 .card:hover .card-media img.alt { opacity: 1; }
 .card.is-sold .card-media img { filter: grayscale(.85) opacity(.75); }

@@ -581,6 +581,43 @@
     return !!(c.wechat || c.whatsapp || c.phone || c.email || c.wechatQr);
   }
 
+  /* ============================== 图片按需加载 =========================
+     列表/详情的图先只写 data-src，不写 src：
+     - 卡片主图：进入视口附近才加载（IntersectionObserver）
+     - 卡片悬停图：鼠标移到卡片上才加载；触屏端不生成该图
+     - 详情图库：只加载当前图及相邻一张，翻到才取
+     这样首屏和滚动时不再一次拉取几十张（尤其本地慢图）图片。 */
+  var CAN_HOVER = typeof window !== 'undefined' && window.matchMedia
+    && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var IMG_IO = null;
+
+  function loadImg(img) {
+    if (!img || img.dataset.loaded) return;
+    var u = img.dataset.src;
+    if (!u) return;
+    img.dataset.loaded = '1';
+    img.src = u;
+  }
+
+  function observeGridImgs() {
+    var imgs = $$('#grid .card-media img.lazy-img');
+    if (typeof IntersectionObserver === 'undefined') { imgs.forEach(loadImg); return; }
+    if (!IMG_IO) {
+      IMG_IO = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            loadImg(entries[i].target);
+            IMG_IO.unobserve(entries[i].target);
+          }
+        }
+      }, { rootMargin: '160px 0px', threshold: 0.01 });
+    }
+    IMG_IO.disconnect();
+    for (var i = 0; i < imgs.length; i++) {
+      if (!imgs[i].dataset.loaded) IMG_IO.observe(imgs[i]);
+    }
+  }
+
   /* ============================== 列表渲染 ============================== */
   function visible() {
     var kw = STATE.kw.trim().toLowerCase();
@@ -601,18 +638,21 @@
 
     /* 上架时间：优先用精确到秒的 addedAt，老数据退回 createdAt（只有日期） */
     var tkey = function (p) { return String(p.addedAt || p.createdAt || ''); };
+    /* 日期定长 YYYY-MM-DD[ HH:mm]，字典序即时间序；直接比较比 localeCompare 快得多，
+       分片陆续合并时每片都要给上万件商品排序，这里省下的时间最明显 */
+    var cmpKey = function (a, b) { return a < b ? -1 : (a > b ? 1 : 0); };
 
     if (STATE.sort === 'price-asc') {
       out.sort(function (a, b) { return (a.price == null ? 1e15 : a.price) - (b.price == null ? 1e15 : b.price); });
     } else if (STATE.sort === 'price-desc') {
       out.sort(function (a, b) { return (b.price == null ? -1 : b.price) - (a.price == null ? -1 : a.price); });
     } else if (STATE.sort === 'old') {
-      out.sort(function (a, b) { return tkey(a).localeCompare(tkey(b)) || a.order - b.order; });
+      out.sort(function (a, b) { return cmpKey(tkey(a), tkey(b)) || a.order - b.order; });
     } else {
       /* 默认：最新上架的在最前面（勾了「首页优先展示」的置顶）；同一批上新的按采集顺序 */
       out.sort(function (a, b) {
         return ((a.featured ? 0 : 1) - (b.featured ? 0 : 1)) ||
-               tkey(b).localeCompare(tkey(a)) || (a.order - b.order);
+               cmpKey(tkey(b), tkey(a)) || (a.order - b.order);
       });
     }
     if (STATE.data.shop.theme.showSoldOutLast !== false) {
@@ -680,8 +720,8 @@
     return '<article class="card' + (p.soldOut ? ' is-sold' : '') + '" data-id="' + esc(p.id) + '" ' +
         'style="animation-delay:' + Math.min(idx * 22, 420) + 'ms">' +
       '<div class="card-media">' +
-        '<img loading="lazy" src="' + escA(img0) + '" alt="' + escA(nm) + '" data-fb="' + escA(nm) + '">' +
-        (img1 ? '<img class="alt" loading="lazy" src="' + escA(img1) + '" alt="" aria-hidden="true">' : '') +
+        '<img class="lazy-img" decoding="async" data-src="' + escA(img0) + '" alt="' + escA(nm) + '" data-fb="' + escA(nm) + '">' +
+        (img1 && CAN_HOVER ? '<img class="alt" decoding="async" data-src="' + escA(img1) + '" alt="" aria-hidden="true">' : '') +
         (badges.length ? '<div class="badges">' + badges.join('') + '</div>' : '') +
         '<button class="fav' + (STATE.favs.indexOf(p.id) >= 0 ? ' is-on' : '') + '" data-fav="' + esc(p.id) + '" title="' + escA(t('fav.only')) + '" aria-label="' + escA(t('fav.only')) + '">' +
           heartSVG() + '</button>' +
@@ -853,6 +893,7 @@
       var c = STATE.data.categories.filter(function (x) { return x.id === STATE.cat; })[0];
       return c ? pick(c, 'name') : t('section.all');
     })();
+    observeGridImgs();
   }
 
   /* ------------------------------ 分页条 ------------------------------- */
@@ -977,7 +1018,7 @@
         '<div class="gallery-main" id="gMain">' +
           '<div class="gallery-track" id="gTrack">' +
             imgs.map(function (u) {
-              return '<img src="' + escA(u) + '" alt="' + escA(nm) + '" draggable="false">';
+              return '<img class="g-img" data-src="' + escA(u) + '" alt="' + escA(nm) + '" draggable="false">';
             }).join('') +
           '</div>' +
           (badges ? '<div class="badges" style="top:auto;bottom:56px;left:12px">' + badges + '</div>' : '') +
@@ -989,7 +1030,7 @@
           '<span class="zoom-hint">' + t('detail.zoom') + '</span>' +
         '</div>' +
         (imgs.length > 1 ? '<div class="thumbs" id="gThumbs">' + imgs.map(function (u, i) {
-          return '<button class="' + (i === 0 ? 'is-active' : '') + '" data-i="' + i + '"><img src="' + escA(u) + '" alt=""></button>';
+          return '<button class="' + (i === 0 ? 'is-active' : '') + '" data-i="' + i + '"><img data-src="' + escA(u) + '" alt=""></button>';
         }).join('') + '</div>' : '') +
       '</div>' +
       '<div class="detail">' +
@@ -1018,10 +1059,20 @@
       main.classList.toggle('is-zoom');
     };
 
+    /* 只加载当前图及相邻一张（主图 + 缩略图），其余等翻到再取 */
+    function loadAround(i) {
+      var lo = Math.max(0, i - 1), hi = Math.min(imgs.length - 1, i + 1);
+      for (var k = lo; k <= hi; k++) {
+        if (track && track.children[k]) loadImg(track.children[k]);
+        if (thumbs && thumbs.children[k]) loadImg(thumbs.children[k].querySelector('img'));
+      }
+    }
+
     /* 把轨道滚到第 i 张（smooth），滚动事件里会自动同步计数器和缩略图 */
     function goSlide(i) {
       if (!track) return;
       cur = Math.max(0, Math.min(imgs.length - 1, i));
+      loadAround(cur);
       track.scrollTo({ left: cur * track.clientWidth, behavior: 'smooth' });
     }
 
@@ -1030,6 +1081,7 @@
       var w = Math.max(1, track.clientWidth);
       var i = Math.round(track.scrollLeft / w);
       if (i !== cur) cur = Math.max(0, Math.min(imgs.length - 1, i));
+      loadAround(cur);
       if (gCount) gCount.textContent = t('gallery.of', { a: cur + 1, b: imgs.length });
       if (thumbs) $$('button', thumbs).forEach(function (x, idx) {
         x.classList.toggle('is-active', idx === cur);
@@ -1216,6 +1268,15 @@
         el.src = fallbackImg();
       }
     }, true);
+
+    /* 悬停图按需：鼠标移到卡片上时才加载第二张图 */
+    if (CAN_HOVER) {
+      document.addEventListener('mouseover', function (e) {
+        var card = e.target.closest('.card');
+        if (!card) return;
+        loadImg(card.querySelector('.card-media img.alt'));
+      }, { passive: true });
+    }
 
     document.addEventListener('click', function (e) {
       if (e.target.closest('#langBtn')) { setLang(STATE.lang === 'zh' ? 'en' : 'zh'); return; }
@@ -1408,7 +1469,9 @@
       return;
     }
     if (mergeTimer) return;
-    mergeTimer = setTimeout(refreshMerged, 80);
+    /* 后台并发补片时降低重排频率，避免每合一片就给上万件商品重排；
+       全部到齐时 scheduleRefresh(true) 会立即按最终结果强制刷一次 */
+    mergeTimer = setTimeout(refreshMerged, 180);
   }
 
   function mergeChunk(items, idx) {
@@ -1441,29 +1504,45 @@
       STATE.mergedChunks[0] = true;
       boot(data, lang);
       var n = (meta.chunks || []).length;
-      var i = 1;
-      function step() {
-        if (i >= n) {
-          STATE.chunkAllDone = true;
-          scheduleRefresh(true);       /* 全部到齐，强制按最终结果重排一次 */
-          if (STATE.pendingDetail) {
-            var want = STATE.pendingDetail;
-            STATE.pendingDetail = '';
-            openDetail(want);
-          }
-          return;
+      if (n <= 1) { STATE.chunkAllDone = true; return; }
+
+      /* 首屏已出，其余分片用小并发同时拉取（原来是 1 片 1 片串行，37 片要等很久）。
+         合并按片号去重，顺序无关；全部到齐后强制按最终结果重排一次。 */
+      var CONC = 4;                /* 同时最多 4 个分片请求 */
+      var nextIdx = 1;
+      var done = 0;
+      function allDone() {
+        STATE.chunkAllDone = true;
+        scheduleRefresh(true);       /* 全部到齐，强制按最终结果重排一次 */
+        if (STATE.pendingDetail) {
+          var want = STATE.pendingDetail;
+          STATE.pendingDetail = '';
+          openDetail(want);
         }
-        var cur = i;
-        i += 1;
+      }
+      function worker() {
+        if (nextIdx >= n) return;
+        var cur = nextIdx++;
+        var finish = function () {
+          done++;
+          if (done >= n - 1) allDone();
+          else worker();
+        };
         loadChunk(meta, cur).then(function (arr) {
           mergeChunk(arr, cur);
-          setTimeout(step, 20);
+          finish();
         }).catch(function () {
-          setTimeout(step, 300);
+          /* 单片失败只重试这一片，不影响其它分片 */
+          setTimeout(function () {
+            loadChunk(meta, cur).then(function (arr) {
+              mergeChunk(arr, cur);
+            }).catch(function () {}).then(finish);
+          }, 400);
         });
       }
-      if (n > 1) setTimeout(step, 150);
-      else STATE.chunkAllDone = true;
+      setTimeout(function () {
+        for (var w = 0; w < Math.min(CONC, n - 1); w++) worker();
+      }, 120);
     }).catch(function () { fail(); });
   }
 
