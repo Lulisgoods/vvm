@@ -260,6 +260,9 @@
     mergedChunks: {},      /* 已经并入的商品片（防止重复合并） */
     catChunks: null,       /* 每个分类落在哪几片（索引里给的，用来点了分类就优先加载） */
     catLoading: {},        /* 正在优先加载的分类 */
+    bgPaused: false,       /* 点分类优先加载时，后台顺序补片暂停让路 */
+    resumeBg: null,        /* 恢复后台补片的函数 */
+    priorityActive: 0,     /* 正在进行的「点分类优先加载」任务数 */
     total: 0,              /* 全店可见商品总数（索引里给的，未加载完也准确） */
     catCounts: null,       /* 每个分类的件数（索引里给的） */
     pendingDetail: '',     /* 详情页要打开但商品还没加载到 */
@@ -1409,8 +1412,9 @@
     return pr;
   }
 
-  /* 点了某个分类，但这一类的商品还在后面的分片里 → 不等排队，
-     把含这一类的片先取回来（索引里的 catChunks 直接告诉我们第几片）。 */
+  /* 点了某个分类，但这一类的商品还在后面的分片里 → 不等后台按序排队，
+     直接并发插队把含这一类的片先取回来，同时让后台补片暂停让路。
+     索引里的 catChunks 告诉我们每个分类落在哪几片。 */
   function ensureCatLoaded(cat) {
     var meta = STATE.raw;
     if (!meta || !meta.chunked || STATE.chunkAllDone) return;
@@ -1418,21 +1422,40 @@
     var idxs = (STATE.catChunks || {})[cat] || [];
     if (!idxs.length || STATE.catLoading[cat]) return;
     STATE.catLoading[cat] = true;
-    var i = 0;
-    function next() {
-      if (i >= idxs.length || STATE.chunkAllDone) { STATE.catLoading[cat] = false; return; }
-      var cur = idxs[i];
-      i += 1;
-      if (STATE.mergedChunks[cur]) { next(); return; }
+    STATE.priorityActive++;
+    STATE.bgPaused = true;
+
+    var pending = 0;
+    function release() {
+      STATE.catLoading[cat] = false;
+      STATE.priorityActive = Math.max(0, STATE.priorityActive - 1);
+      if (STATE.priorityActive === 0) {
+        STATE.bgPaused = false;
+        if (STATE.resumeBg) STATE.resumeBg();
+      }
+    }
+    idxs.forEach(function (cur) {
+      if (STATE.mergedChunks[cur]) return;
+      pending++;
       loadChunk(meta, cur).then(function (arr) {
         mergeChunk(arr, cur);
         scheduleRefresh(true);
-        setTimeout(next, 20);
       }).catch(function () {
-        setTimeout(next, 120);
+        /* 单片失败稍后重试一次，仍失败也不让整体卡住 */
+        return new Promise(function (res) {
+          setTimeout(function () {
+            loadChunk(meta, cur).then(function (arr) {
+              mergeChunk(arr, cur);
+              scheduleRefresh(true);
+            }).catch(function () {}).then(res);
+          }, 300);
+        });
+      }).then(function () {
+        pending--;
+        if (pending <= 0) release();
       });
-    }
-    next();
+    });
+    if (pending === 0) release();
   }
 
   /* 合并完一片要刷新界面：数量、分类数字、分页、当前页内容。
@@ -1507,12 +1530,15 @@
       if (n <= 1) { STATE.chunkAllDone = true; return; }
 
       /* 首屏已出，其余分片用小并发同时拉取（原来是 1 片 1 片串行，37 片要等很久）。
+         点分类优先加载时通过 STATE.bgPaused 暂停后台新请求、把带宽让给目标分类；
          合并按片号去重，顺序无关；全部到齐后强制按最终结果重排一次。 */
       var CONC = 4;                /* 同时最多 4 个分片请求 */
       var nextIdx = 1;
+      var active = 0;
       var done = 0;
       function allDone() {
         STATE.chunkAllDone = true;
+        STATE.bgPaused = false;
         scheduleRefresh(true);       /* 全部到齐，强制按最终结果重排一次 */
         if (STATE.pendingDetail) {
           var want = STATE.pendingDetail;
@@ -1520,29 +1546,32 @@
           openDetail(want);
         }
       }
-      function worker() {
-        if (nextIdx >= n) return;
-        var cur = nextIdx++;
-        var finish = function () {
-          done++;
-          if (done >= n - 1) allDone();
-          else worker();
-        };
-        loadChunk(meta, cur).then(function (arr) {
-          mergeChunk(arr, cur);
-          finish();
-        }).catch(function () {
-          /* 单片失败只重试这一片，不影响其它分片 */
-          setTimeout(function () {
+      function pump() {
+        while (!STATE.bgPaused && active < CONC && nextIdx < n) {
+          (function (cur) {
+            active++;
             loadChunk(meta, cur).then(function (arr) {
               mergeChunk(arr, cur);
-            }).catch(function () {}).then(finish);
-          }, 400);
-        });
+            }).catch(function () {
+              /* 单片失败只重试这一片，不影响其它分片 */
+              return new Promise(function (res) {
+                setTimeout(function () {
+                  loadChunk(meta, cur).then(function (arr) {
+                    mergeChunk(arr, cur);
+                  }).catch(function () {}).then(res);
+                }, 400);
+              });
+            }).then(function () {
+              active--;
+              done++;
+              if (done >= n - 1) allDone();
+              else pump();
+            });
+          })(nextIdx++);
+        }
       }
-      setTimeout(function () {
-        for (var w = 0; w < Math.min(CONC, n - 1); w++) worker();
-      }, 120);
+      STATE.resumeBg = pump;
+      setTimeout(pump, 120);
     }).catch(function () { fail(); });
   }
 

@@ -242,5 +242,99 @@ window.SHOP_DATA = {
     "p/034.js",
     "p/035.js",
     "p/036.js"
-  ]
+  ],
+  "catChunks": {
+    "": [
+      14,
+      15,
+      16
+    ],
+    "Accessories": [
+      1,
+      2,
+      12,
+      13,
+      14
+    ],
+    "Belts": [
+      26,
+      27,
+      28
+    ],
+    "Brandshoes": [
+      18,
+      19,
+      20
+    ],
+    "Eyewear": [
+      16,
+      17,
+      18
+    ],
+    "Gifts": [
+      2,
+      3,
+      4
+    ],
+    "Highqualitybags": [
+      34,
+      35,
+      36
+    ],
+    "Jewelry": [
+      20,
+      21,
+      22
+    ],
+    "Kidsitems": [
+      4,
+      5,
+      6
+    ],
+    "Luggage": [
+      30,
+      31,
+      32
+    ],
+    "Mensclothes": [
+      24,
+      25,
+      26
+    ],
+    "Perfumesandmakeup": [
+      4
+    ],
+    "Sneakers": [
+      28,
+      29,
+      30
+    ],
+    "Topqualitybags": [
+      10,
+      11,
+      12,
+      32,
+      33,
+      34
+    ],
+    "Underwear": [
+      0,
+      1
+    ],
+    "Watches": [
+      22,
+      23,
+      24
+    ],
+    "Womensclothing": [
+      6,
+      7,
+      8
+    ],
+    "Yogasuits": [
+      8,
+      9,
+      10
+    ]
+  }
 };
