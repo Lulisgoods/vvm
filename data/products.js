@@ -1,12 +1,12 @@
 /* ==========================================================================
    商品数据文件（中英双语）—— 由「商品管理工具 admin.html / 采集工具」自动生成
-   生成时间：2026/12/29 15:03:32
+   生成时间：2026/12/29 15:12:58
    修改商品请打开 admin.html，不要手改这个文件。
    带 En 后缀的是英文字段，留空时英文界面自动回退显示中文。
    ========================================================================== */
 window.SHOP_DATA = {
   "version": 3,
-  "updatedAt": "2026-12-29T15:03:31",
+  "updatedAt": "2026-12-29T15:12:56",
   "shop": {
     "name": "Lulis",
     "nameEn": "Atelier Lumière",
@@ -181,25 +181,25 @@ window.SHOP_DATA = {
     }
   ],
   "products": [],
-  "total": 36561,
+  "total": 36543,
   "catCounts": {
     "Underwear": 1830,
     "Scarves": 1805,
     "Accessories": 4382,
     "Brandshoes": 1997,
     "Gifts": 1837,
-    "Perfumesandmakeup": 385,
+    "Perfumesandmakeup": 384,
     "Kidsitems": 1978,
     "Womensclothing": 1997,
     "": 1000,
     "Topqualitybags": 3754,
     "Eyewear": 2000,
-    "Jewelry": 1997,
-    "Mensclothes": 1994,
-    "Belts": 2000,
-    "Sneakers": 2000,
+    "Jewelry": 1994,
+    "Mensclothes": 1990,
+    "Belts": 1998,
+    "Sneakers": 1998,
     "Luggage": 2000,
-    "Highqualitybags": 1605,
+    "Highqualitybags": 1599,
     "Yogasuits": 1000,
     "Watches": 1000
   },
