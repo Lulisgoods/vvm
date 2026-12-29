@@ -1,12 +1,12 @@
 /* ==========================================================================
    商品数据文件（中英双语）—— 由「商品管理工具 admin.html / 采集工具」自动生成
-   生成时间：2026/12/29 15:12:58
+   生成时间：2026/12/29 15:16:57
    修改商品请打开 admin.html，不要手改这个文件。
    带 En 后缀的是英文字段，留空时英文界面自动回退显示中文。
    ========================================================================== */
 window.SHOP_DATA = {
   "version": 3,
-  "updatedAt": "2026-12-29T15:12:56",
+  "updatedAt": "2026-12-29T15:16:56",
   "shop": {
     "name": "Lulis",
     "nameEn": "Atelier Lumière",
@@ -102,9 +102,9 @@ window.SHOP_DATA = {
       "order": 5
     },
     {
-      "id": "Eyewear",
+      "id": "Glasses",
       "name": "眼镜",
-      "nameEn": "Eyewear",
+      "nameEn": "Glasses",
       "order": 6
     },
     {
@@ -193,7 +193,7 @@ window.SHOP_DATA = {
     "Womensclothing": 1997,
     "": 1000,
     "Topqualitybags": 3754,
-    "Eyewear": 2000,
+    "Glasses": 2000,
     "Jewelry": 1994,
     "Mensclothes": 1990,
     "Belts": 1998,
