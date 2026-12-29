@@ -1,12 +1,12 @@
 /* ==========================================================================
    商品数据文件（中英双语）—— 由「商品管理工具 admin.html / 采集工具」自动生成
-   生成时间：2026/12/29 14:57:55
+   生成时间：2026/12/29 15:03:32
    修改商品请打开 admin.html，不要手改这个文件。
    带 En 后缀的是英文字段，留空时英文界面自动回退显示中文。
    ========================================================================== */
 window.SHOP_DATA = {
   "version": 3,
-  "updatedAt": "2026-12-29T14:57:54",
+  "updatedAt": "2026-12-29T15:03:31",
   "shop": {
     "name": "Lulis",
     "nameEn": "Atelier Lumière",
@@ -181,27 +181,26 @@ window.SHOP_DATA = {
     }
   ],
   "products": [],
-  "total": 36563,
+  "total": 36561,
   "catCounts": {
-    "Underwear": 1960,
-    "Accessories": 4397,
+    "Underwear": 1830,
+    "Scarves": 1805,
+    "Accessories": 4382,
     "Brandshoes": 1997,
-    "Gifts": 1850,
+    "Gifts": 1837,
     "Perfumesandmakeup": 385,
-    "Kidsitems": 1988,
-    "Womensclothing": 2000,
-    "Lululemon": 1000,
+    "Kidsitems": 1978,
+    "Womensclothing": 1997,
+    "": 1000,
     "Topqualitybags": 3754,
-    "Scarf": 639,
     "Eyewear": 2000,
-    "Jewelry": 1998,
+    "Jewelry": 1997,
     "Mensclothes": 1994,
     "Belts": 2000,
     "Sneakers": 2000,
     "Luggage": 2000,
     "Highqualitybags": 1605,
     "Yogasuits": 1000,
-    "": 996,
     "Watches": 1000
   },
   "chunked": true,
@@ -281,99 +280,5 @@ window.SHOP_DATA = {
     "p/071.js",
     "p/072.js",
     "p/073.js"
-  ],
-  "catChunks": {
-    "": [
-      14,
-      15,
-      16
-    ],
-    "Accessories": [
-      1,
-      2,
-      12,
-      13,
-      14
-    ],
-    "Belts": [
-      26,
-      27,
-      28
-    ],
-    "Brandshoes": [
-      18,
-      19,
-      20
-    ],
-    "Eyewear": [
-      16,
-      17,
-      18
-    ],
-    "Gifts": [
-      2,
-      3,
-      4
-    ],
-    "Highqualitybags": [
-      34,
-      35,
-      36
-    ],
-    "Jewelry": [
-      20,
-      21,
-      22
-    ],
-    "Kidsitems": [
-      4,
-      5,
-      6
-    ],
-    "Luggage": [
-      30,
-      31,
-      32
-    ],
-    "Mensclothes": [
-      24,
-      25,
-      26
-    ],
-    "Perfumesandmakeup": [
-      4
-    ],
-    "Sneakers": [
-      28,
-      29,
-      30
-    ],
-    "Topqualitybags": [
-      10,
-      11,
-      12,
-      32,
-      33,
-      34
-    ],
-    "Underwear": [
-      0,
-      1
-    ],
-    "Watches": [
-      22,
-      23,
-      24
-    ],
-    "Womensclothing": [
-      6,
-      7,
-      8
-    ],
-    "Yogasuits": [
-      8,
-      9,
-      10
-    ]
-  }
+  ]
 };
